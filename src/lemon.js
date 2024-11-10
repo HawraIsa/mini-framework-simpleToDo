@@ -1,7 +1,7 @@
 let lemonApp = document.createElement("div");
 let title = "LemonJS app";
 // let script = document.createElement("script");
-document.addEventListener("DOMContentLoaded", function (event) {
+document.addEventListener("DOMContentLoaded", function (event) { // this loads some stuff when the DOM is ready
     // document.head.appendChild(script);
     document.body.appendChild(lemonApp);
     if (document.title) {
@@ -10,11 +10,11 @@ document.addEventListener("DOMContentLoaded", function (event) {
     changePage(window.location.pathname);
 
 });
-window.addEventListener("popstate", (e) => {
-    console.log(e);
+window.addEventListener("popstate", (e) => { // when the user navigates the history back or forward
+    // console.log(e);
     changePage(window.location.pathname);
 });
-console.log("Lemon.js Loaded");
+console.log("LemonJS Loaded");
 
 function linkUpgrade() { // change the normal links to special links
     const links = document.getElementsByTagName("a");
@@ -26,12 +26,12 @@ function linkUpgrade() { // change the normal links to special links
 
 function linkClicked(e) {
     e.preventDefault();
-    history.pushState({}, e.target.href);
+    history.pushState({}, "", e.target.href);
     changePage(e.target.href);
 }
 
-function changePage(url) {
-    console.log(url);
+function changePage(url) { // loads the new page content
+    // console.log(url);
     import(url + (url.endsWith("/") ? "" : "/") + "page.mjs").then(page => {
         lemonApp.innerHTML = page.page();
         if (page.title) {
@@ -40,5 +40,7 @@ function changePage(url) {
             document.title = title;
         }
         linkUpgrade();
+    }).catch((error) => {
+        console.error(error);
     })
 }
