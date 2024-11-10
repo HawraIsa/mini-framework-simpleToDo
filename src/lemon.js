@@ -24,15 +24,20 @@ function linkUpgrade() { // change the normal links to special links
     }
 }
 
-function linkClicked(e) {
+function linkClicked(e) { // when the user clicks the upgraded links
+    // console.log(e);
     e.preventDefault();
-    history.pushState({}, "", e.target.href);
+    history.pushState({}, "", e.target.href); // pushes the new page to the history without refreshing the page
     changePage(e.target.href);
 }
 
 function changePage(url) { // loads the new page content
     // console.log(url);
-    import(url + (url.endsWith("/") ? "" : "/") + "page.mjs").then(page => {
+    let finalURL = url + (url.endsWith("/") ? "" : "/") + "page.mjs";
+    if (url == "/404") {
+        finalURL = "/404.mjs";
+    }
+    import(finalURL).then(page => {
         lemonApp.innerHTML = page.page();
         if (page.title) {
             document.title = page.title;
@@ -42,5 +47,6 @@ function changePage(url) { // loads the new page content
         linkUpgrade();
     }).catch((error) => {
         console.error(error);
+        changePage("/404");
     })
 }
