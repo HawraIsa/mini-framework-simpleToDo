@@ -1,0 +1,34 @@
+let lemonApp = document.createElement("div");
+// let script = document.createElement("script");
+document.addEventListener("DOMContentLoaded", function (event) {
+    // document.head.appendChild(script);
+    document.body.appendChild(lemonApp);
+    changePage(window.location.pathname);
+});
+window.addEventListener("popstate", (e) => {
+    console.log(e);
+    changePage(window.location.pathname);
+});
+console.log("Lemon.js Loaded");
+
+function linkUpgrade() { // change the normal links to special links
+    const links = document.getElementsByTagName("a");
+    for (let i = 0; i < links.length; i++) {
+        // console.log(links.item(0));
+        links.item(i).addEventListener("click", linkClicked);
+    }
+}
+
+function linkClicked(e) {
+    e.preventDefault();
+    history.pushState({},e.target.href);
+    changePage(e.target.href);
+}
+
+function changePage(url) {
+    console.log(url);
+    import(url + (url.endsWith("/") ? "" : "/") + "page.mjs").then(page => {
+        lemonApp.innerHTML = page.page();
+        linkUpgrade();
+    })
+}

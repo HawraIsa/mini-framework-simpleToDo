@@ -1,0 +1,102 @@
+************* Create Folder Structure *************
+
+	1. at the root, create folders for :
+		src : contain framework core files and modules.
+		docs : holds the documentation in markdown format.
+		app : contains the to-do MVC example app that uses our framework.
+
+---------------------------------------------------------------------------
+
+************* Initial Files *************
+
+	1. create an index.html file in the app folder with a basic html.
+	2. create an index.js file in the src folder for the framework main logic.
+	3. create a styles.css file in the app folder to style the MVC.
+
+---------------------------------------------------------------------------
+
+************* DOM *************
+
+	to create a virtual DOM : 
+		- define a VDOM	structure and a way to render it as an actual DOM elements.
+
+		- create a (createElement) method that takes a VDOM object and renders it to the real DOM.
+
+		create a (render) method that clears the target container and inserts the new VDOM.
+
+---------------------------------------------------------------------------
+
+************* Routing System *************
+
+	- Define routes :
+		1. use an object to store routes and their corresponding handler functions.
+
+	- Route handler :
+		1. create a function that listens for hash changes and calls the appropriate handler.
+
+	- setting up routes :
+		1. in index.js, define routes and corresponding view-rendering functions.
+
+---------------------------------------------------------------------------
+
+************* State Management *************
+
+	- State object : define a (state) object with an (observe) method that can register listeners to re-render components when states updates.
+
+	- Accessing & updating state : 
+		1. Access (state.data.todos) to retrieve todos.
+		2. call (state.setState({ todos: updatedTodos })) to update todos and notify listeners.
+
+	- Component re-rendering : when a state update occurs, the registered listeners(render functions) re-render the UI.
+
+---------------------------------------------------------------------------
+
+************* Event Handling *************
+
+	- Event Emitter: create a class for managing events.
+	
+	- Using events : 
+
+		1. define custom events like (todoAdded)/(todoRemoved) and listen for them.
+
+		2. trigger these events when specific actions occur such as adding or removing a todo.
+
+
+---------------------------------------------------------------------------
+
+************* Todo MVC *************
+
+	- Setup views : define functions like (HomePage()/CompletedPage())..etc that return the VDOM for each page.
+
+	- State-based rendering : use (state.subscribe(renderTodos)) to re-render when todos are updated.
+
+	- Event-driven rendering : Use EventEmitter to manage actions (e.g., adding todos).
+
+
+---------------------------------------------------------------------------
+
+************* Documentation *************
+
+	- documentation file : create a README.MD in the docs folder.
+
+	- Document each feature :
+
+		1. creating elements : explain the VDOM and how to use (createElement).
+		2. Routing : Explain how to define routes and route handlers.
+		3. State management : Provide examples of accessing and updating (state).
+		4. Event handling : Document custom events and show examples of (on) and (emit) methods.
+
+---------------------------------------------------------------------------
+
+project-root/
+├── app/
+│   ├── index.html
+│   ├── index.js
+│   └── styles.css
+├── docs/
+│   └── README.md
+└── src/
+    ├── index.js
+    ├── router.js
+    ├── state.js
+    └── eventEmitter.js
