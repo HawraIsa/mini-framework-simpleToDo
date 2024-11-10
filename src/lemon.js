@@ -1,52 +1,75 @@
+// Create a new <div> element and assign it to the variable `lemonApp`,
 let lemonApp = document.createElement("div");
+
+// Set a default title for the application
 let title = "LemonJS app";
-// let script = document.createElement("script");
+
+// *** let script = document.createElement("script"); ***
+
+/// Runs after the DOM is fully loaded, which triggers when the HTML document is fully loaded and parsed
 document.addEventListener("DOMContentLoaded", function (event) { // this loads some stuff when the DOM is ready
-    // document.head.appendChild(script);
+    // *** document.head.appendChild(script); ***
+
+    // Adds `lemonApp` <div> to the page
     document.body.appendChild(lemonApp);
-    if (document.title) {
+    if (document.title) { // Set title if document has one
         title = document.title;
-    }
-    changePage(window.location.pathname);
-
-});
-window.addEventListener("popstate", (e) => { // when the user navigates the history back or forward
-    // console.log(e);
+    } // Load the initial page based on URL
     changePage(window.location.pathname);
 });
-console.log("LemonJS Loaded");
 
-function linkUpgrade() { // change the normal links to special links
-    const links = document.getElementsByTagName("a");
-    for (let i = 0; i < links.length; i++) {
-        // console.log(links.item(0));
-        links.item(i).addEventListener("click", linkClicked);
+// Handle back/forward navigation
+window.addEventListener("popstate", (e) => {
+    // *** console.log(e); ***
+    changePage(window.location.pathname);
+});
+console.log("LemonJS Loaded"); // confirm that it is loaded
+
+// this func Updates all <a> links to support dynamic navigation(change the normal links to special links)
+function linkUpgrade() {
+    const links = document.getElementsByTagName("a"); // select all <a> elements on the page
+    for (let i = 0; i < links.length; i++) { // loop through each link
+        // *** console.log(links.item(0)); ***
+        links.item(i).addEventListener("click", linkClicked); // handle navigation without refreshing the page
     }
 }
+// Handles clicks on upgraded links
+function linkClicked(e) { 
+    // *** console.log(e); ***
 
-function linkClicked(e) { // when the user clicks the upgraded links
-    // console.log(e);
+    // Prevent page refresh
     e.preventDefault();
-    history.pushState({}, "", e.target.href); // pushes the new page to the history without refreshing the page
+    // Adds to history without reload
+    history.pushState({}, "", e.target.href);
+    // loads new page
     changePage(e.target.href);
 }
 
-function changePage(url) { // loads the new page content
+// this func loads new page content based on the given URL
+function changePage(url) {
     // console.log(url);
+    // Construct the path to the page module, appending "page.mjs" to the URL for importing page content
+    // and Ensures there is a trailing slash before "page.mjs" if not already present
     let finalURL = url + (url.endsWith("/") ? "" : "/") + "page.mjs";
+
+    // error handling, loading "/404.mjs" if the URL is "/404"
     if (url == "/404") {
         finalURL = "/404.mjs";
     }
+    // Load content into `lemonApp`
     import(finalURL).then(page => {
+        // Set the HTML content of `lemonApp` to the output of `page.page()`, rendering it on the page
         lemonApp.innerHTML = page.page();
+
+        // Update doc title to the one provided by the page module, or falls back to the default title
         if (page.title) {
             document.title = page.title;
         } else {
             document.title = title;
         }
-        linkUpgrade();
+        linkUpgrade(); // Re-applies link upgrade on new content
     }).catch((error) => {
-        console.error(error);
+        console.error(error); // Redirects to 404 if page fails to load
         changePage("/404");
     })
 }
