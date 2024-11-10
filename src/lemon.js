@@ -1,9 +1,14 @@
 let lemonApp = document.createElement("div");
+let title = "LemonJS app";
 // let script = document.createElement("script");
 document.addEventListener("DOMContentLoaded", function (event) {
     // document.head.appendChild(script);
     document.body.appendChild(lemonApp);
+    if (document.title) {
+        title = document.title;
+    }
     changePage(window.location.pathname);
+
 });
 window.addEventListener("popstate", (e) => {
     console.log(e);
@@ -21,7 +26,7 @@ function linkUpgrade() { // change the normal links to special links
 
 function linkClicked(e) {
     e.preventDefault();
-    history.pushState({},e.target.href);
+    history.pushState({}, e.target.href);
     changePage(e.target.href);
 }
 
@@ -29,6 +34,11 @@ function changePage(url) {
     console.log(url);
     import(url + (url.endsWith("/") ? "" : "/") + "page.mjs").then(page => {
         lemonApp.innerHTML = page.page();
+        if (page.title) {
+            document.title = page.title;
+        } else {
+            document.title = title;
+        }
         linkUpgrade();
     })
 }
