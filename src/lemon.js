@@ -7,12 +7,12 @@ document.addEventListener("DOMContentLoaded", function (event) { // this loads s
     if (document.title) {
         title = document.title;
     }
-    changePage(window.location.pathname);
+    changePage(window.location.pathname, window.location.search);
 
 });
 window.addEventListener("popstate", (e) => { // when the user navigates the history back or forward
     // console.log(e);
-    changePage(window.location.pathname);
+    changePage(window.location.pathname, window.location.search);
 });
 console.log("LemonJS Loaded");
 
@@ -31,14 +31,27 @@ function linkClicked(e) { // when the user clicks the upgraded links
     changePage(e.target.href);
 }
 
-function changePage(url) { // loads the new page content
-    // console.log(url);
+function changePage(url, param) { // loads the new page content
+    let parameters = {};
+    try {
+        if (param) {
+            parameters = (param.startsWith("?") ? param.substring(1) : param).split("&").reduce((obj, curr) => {
+                const current = curr.split("=");
+                // console.log(current);
+                obj[current[0]] = current[1];
+                return obj;
+            }, {});
+        }
+    } catch (error) {
+        console.error(error);
+    }
+    // console.log(parameters);
     let finalURL = url + (url.endsWith("/") ? "" : "/") + "page.mjs";
     if (url == "/404") {
         finalURL = "/404.mjs";
     }
     import(finalURL).then(page => {
-        lemonApp.innerHTML = page.page();
+        lemonApp.innerHTML = page.page(parameters);
         if (page.title) {
             document.title = page.title;
         } else {
