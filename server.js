@@ -28,8 +28,6 @@ const prepareFile = async (url) => {
     if (url.startsWith("/src") || url.startsWith("/assets")) { // for the framework calls or assets such as images
         paths = [SRC_PATH, url];
     }
-    // const isIndex = url.endsWith("/");
-    // if (isIndex) paths.push("index"); // accessing the index
 
     let filePath = path.join(...paths); // joins path elements
     const isPage = !url.split("/").at(-1).includes("."); // check if its a page or file request

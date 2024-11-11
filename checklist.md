@@ -3,3 +3,4 @@
 [ ] State Management
 [ ] Event Handling
 [ ] Documentation with top level overview
+[ ] support websocket

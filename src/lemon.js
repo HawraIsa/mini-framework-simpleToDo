@@ -15,13 +15,13 @@ document.addEventListener("DOMContentLoaded", function (event) { // this loads s
     if (document.title) { // Set title if document has one
         title = document.title;
     } // Load the initial page based on URL
-    changePage(window.location.pathname);
+    changePage(window.location.pathname, window.location.search);
 });
 
 // Handle back/forward navigation
 window.addEventListener("popstate", (e) => {
     // *** console.log(e); ***
-    changePage(window.location.pathname);
+    changePage(window.location.pathname, window.location.search);
 });
 console.log("LemonJS Loaded"); // confirm that it is loaded
 
