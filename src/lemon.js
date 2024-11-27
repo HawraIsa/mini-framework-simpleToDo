@@ -34,7 +34,7 @@ function linkUpgrade() {
     }
 }
 // Handles clicks on upgraded links
-function linkClicked(e) { 
+function linkClicked(e) {
     // *** console.log(e); ***
 
     // Prevent page refresh
