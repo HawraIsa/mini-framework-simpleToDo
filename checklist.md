@@ -1,6 +1,67 @@
-[ ] Abstracting the DOM
-[x] Routing System with parameter support
-[ ] State Management
-[ ] Event Handling
 [ ] Documentation with top level overview
-[ ] support websocket
+- [ ] Dom management
+- [ ] routing system
+- [ ] state management
+- [ ] event handling
+
+[ ] Abstracting the DOM
+You will have to implement a way to handle the DOM. The DOM can be seen as a big object
+- [ ] connect with state management
+- [ ] use syntax like json to create element
+```json
+{
+  "tag": "html",
+  "attrs": {},
+  "children": [
+    {
+      "tag": "div",
+      "attrs": {
+        "class": "nameSubm"
+      },
+      "children": [
+        {
+          "tag": "input",
+          "attrs": {
+            "type": "text",
+            "placeholder": "Insert Name"
+          }
+        },
+        {
+          "tag": "input",
+          "attrs": {
+            "type": "submit",
+            "placeholder": "Submit"
+          }
+        }
+      ]
+    }
+  ]
+}
+```
+
+
+[ ] Routing System:
+Routing in this case refers to the synchronization of the state of the app with the URL. In other words you will have to develop a simple way to change the URL through actions of the user that will also change the state (explained in the next topic).
+- [x] load js page function
+- [x] add parameter support
+- [x] page title property
+- [ ] stop page function when switching away (if there is a loop or socket)
+
+[ ] State Management:
+The state of an app can be seen as the outcome of all the actions that the user has taken since the page loaded. In other words, if a user clicks on a button to execute an action, the state should then change.
+What you will need to do is to implement a way to handle this state. Remember that multiple pages may need to interact with the same state, so you need to find a way to let the state be reachable at every time.
+- [ ] auto redraw ui when data changes
+- [ ] derived state
+- [ ] use effect
+- [ ] share state between pages
+- [ ] offer url and path as builtin state
+
+[ ] Event Handling:
+You will also have to implement a way to handle the events triggered by the user, like: scrolling, clicking, certain keybindings, etc.... Note that this new way of handling events must be different from the `addEventListener()` method that already exists.
+- [ ] scrolling
+- [ ] clicking
+- [ ] keybindings
+- [ ] bind element value with element
+- [ ] connect state with events
+
+[x] support websocket
