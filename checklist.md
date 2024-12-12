@@ -1,10 +1,10 @@
-[ ] Documentation with top level overview
+[ ] Documentation with top level overview:
 - [ ] Dom management
 - [ ] routing system
 - [ ] state management
 - [ ] event handling
 
-[ ] Abstracting the DOM
+[ ] Abstracting the DOM:
 You will have to implement a way to handle the DOM. The DOM can be seen as a big object
 - [ ] connect with state management
 - [ ] use syntax like json to create element
@@ -47,7 +47,7 @@ Routing in this case refers to the synchronization of the state of the app with 
 - [x] page title property
 - [ ] stop page function when switching away (if there is a loop or socket)
 
-[ ] State Management:
+[ ] State Management: Hasan
 The state of an app can be seen as the outcome of all the actions that the user has taken since the page loaded. In other words, if a user clicks on a button to execute an action, the state should then change.
 What you will need to do is to implement a way to handle this state. Remember that multiple pages may need to interact with the same state, so you need to find a way to let the state be reachable at every time.
 - [ ] auto redraw ui when data changes
@@ -56,7 +56,7 @@ What you will need to do is to implement a way to handle this state. Remember th
 - [ ] share state between pages
 - [ ] offer url and path as builtin state
 
-[ ] Event Handling:
+[ ] Event Handling: Hawra
 You will also have to implement a way to handle the events triggered by the user, like: scrolling, clicking, certain keybindings, etc.... Note that this new way of handling events must be different from the `addEventListener()` method that already exists.
 - [ ] scrolling
 - [ ] clicking
