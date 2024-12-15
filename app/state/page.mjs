@@ -1,6 +1,6 @@
 // Export a variable called `title` with the value "Photo Test"
-import { state, useStateInDom, derived, pageState, useState } from "/src/state.mjs";
-import { sharedState } from "/src/lemon.js";
+import { state, useStateInDom, derived, useState } from "/src/state.mjs";
+import { sharedState, pageState } from "/src/lemon.js";
 
 // This variable can be imported and used in other parts of the application
 export let title = "State Test";
@@ -31,5 +31,5 @@ export function page() {
             items: [...sharedState.value.items, data.value]
         };
     });
-    return `<button id="button">+</button> <button id="button2">-</button><p>state:` + useStateInDom([data], () => data.value) + "<br/>derived:" + useStateInDom([double], () => double.value) + "<br/>list:" + useStateInDom([sharedState], () => sharedState.value.items) + "<br/> <a href='/sharedState'>share state test</a></p>" + useStateInDom([pageState], () => `pageState:  ${pageState.value} <br/><a href='#${crypto.randomUUID()}'>change page</a>`);
+    return `<button id="button"> + </button> <button id="button2"> - </button><p>state:` + useStateInDom([data], () => data.value) + "<br/>derived:" + useStateInDom([double], () => double.value) + "<br/>list:" + useStateInDom([sharedState], () => sharedState.value.items) + "<br/> <a href='/sharedState'>share state test</a></p>" + useStateInDom([pageState], () => `pageState:  ${pageState.value} <br/><a href='#${crypto.randomUUID()}'>change page</a>`);
 }

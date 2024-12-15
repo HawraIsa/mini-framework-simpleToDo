@@ -1,5 +1,4 @@
 import { state } from "./state.mjs";
-import { pageState } from "/src/state.mjs";
 
 // Create a new <div> element and assign it to the variable `lemonApp`,
 let lemonApp = document.createElement("div");
