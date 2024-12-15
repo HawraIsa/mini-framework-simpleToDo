@@ -27,10 +27,12 @@ export function derived(stateObj, func) {
     return value;
 }
 
-export function useState(states, func) {
+export function useStateInDom(states, func) {
     const id = crypto.randomUUID();
     const adjustedFunc = () => {
-        document.getElementById(id).innerHTML = func();
+        if (document.getElementById(id)) {
+            document.getElementById(id).innerHTML = func();
+        }
     };
     for (let i = 0; i < states.length; i++) {
         try {
@@ -40,13 +42,16 @@ export function useState(states, func) {
             console.error(error);
         }
     }
-    return `<span id="${id}">${func()}</span>`;
+    return `<span id="${id}" style="display: contents;">${func()}</span>`;
 }
 
-export const pageState = state(location);
-window.addEventListener('popstate', () => {
-    pageState.value = location;
-});
-window.addEventListener('navigation', () => {
-    pageState.value = location;
-});
+export function useState(states, func) {
+    for (let i = 0; i < states.length; i++) {
+        try {
+            states[0].subscribe(func);
+        }
+        catch (error) {
+            console.error(error);
+        }
+    }
+}

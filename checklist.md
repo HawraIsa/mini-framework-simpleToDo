@@ -52,8 +52,8 @@ The state of an app can be seen as the outcome of all the actions that the user 
 What you will need to do is to implement a way to handle this state. Remember that multiple pages may need to interact with the same state, so you need to find a way to let the state be reachable at every time.
 - [x] auto redraw ui when data changes
 - [x] derived state
-- [ ] use effect
-- [ ] share state between pages
+- [x] use effect
+- [x] share state between pages
 - [x] offer url and path as builtin state
 
 [ ] Event Handling: Hawra
