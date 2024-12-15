@@ -1,6 +1,6 @@
 // Export a variable called `title` with the value "Photo Test"
-import { state, useStateInDom, derived, useState } from "/src/state.mjs";
-import { sharedState, pageState } from "/src/lemon.js";
+import { state, useStateInDom, derived, useState } from "../../src/state.mjs";
+import { sharedState, pageState } from "../../src/lemon.js";
 
 // This variable can be imported and used in other parts of the application
 export let title = "State Test";
