@@ -8,7 +8,6 @@ import { state } from "../../src/state.mjs";
 const count = state(0);
 ```
 
-
 ## Update the value
 ```javascript
 count.value = 1;

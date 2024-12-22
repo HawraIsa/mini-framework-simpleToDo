@@ -3,5 +3,8 @@ export const title = "second page";
 
 // Export a function called `page`, which returns the second page content
 export function page() {
-    return "second page";
+    return {
+        tag: "p",
+        text: "second page",
+    };
 }

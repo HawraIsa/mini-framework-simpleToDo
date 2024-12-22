@@ -3,5 +3,8 @@ export const title = "Error";
 
 // Export a function called `page`, which returns 404 page not found error
 export function page() {
-    return "404 Not Found";
+    return {
+        "tag": "p",
+        "text": "Error",
+    };
 }

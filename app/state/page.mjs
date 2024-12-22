@@ -31,5 +31,63 @@ export function page() {
             items: [...sharedState.value.items, data.value]
         };
     });
-    return `<button id="button"> + </button> <button id="button2"> - </button><p>state:` + useStateInDom([data], () => data.value) + "<br/>derived:" + useStateInDom([double], () => double.value) + "<br/>list:" + useStateInDom([sharedState], () => sharedState.value.items) + "<br/> <a href='/sharedState'>share state test</a></p>" + useStateInDom([pageState], () => `pageState:  ${pageState.value} <br/><a href='#${crypto.randomUUID()}'>change page</a>`);
+    return {
+        tag: "p",
+        children: [
+            {
+                tag: "button",
+                attrs: {
+                    id: "button",
+                },
+                text: "+"
+            },
+            {
+                tag: "button",
+                attrs: {
+                    id: "button2",
+                },
+                text: "-"
+            },
+            {
+                tag: "p",
+                text: "state: ",
+                children: [
+                    {
+                        tag: "span",
+                        state: data,
+                        text: data.value.toString(),
+                    },
+                ],
+            },
+            {
+                tag: "p",
+                text: "derived: ",
+                children: [
+                    {
+                        tag: "span",
+                        state: double,
+                        text: double.value.toString(),
+                    },
+                ],
+            },
+            {
+                tag: "p",
+                text: "list: ",
+                children: [
+                    {
+                        tag: "span",
+                        state: sharedState,
+                        text: sharedState.value.items,
+                    },
+                ],
+            },
+            {
+                tag: "a",
+                text: "Share state test",
+                attrs: {
+                    href: "/sharedState",
+                },
+            },
+        ]
+    };
 }

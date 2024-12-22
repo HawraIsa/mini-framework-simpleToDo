@@ -1,3 +1,4 @@
+import { parseDom } from "./dom.js";
 import { state } from "./state.mjs";
 
 // Create a new <div> element and assign it to the variable `lemonApp`,
@@ -74,7 +75,8 @@ function changePage(url, hash, param) { // loads the new page content
     }
     // Load content into `lemonApp`
     import(finalURL).then(page => {
-        lemonApp.innerHTML = page.page(parameters);
+        lemonApp.innerHTML = "";
+        lemonApp.append(parseDom(page.page(parameters)));
         if (page.title) {
             document.title = page.title;
         } else {

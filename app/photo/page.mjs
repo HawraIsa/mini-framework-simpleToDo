@@ -4,5 +4,24 @@ export let title = "Photo Test";
 
 // Export a function called `page`, which returns a string containing HTML content
 export function page() {
-    return "Photo Test<br><img src='/assets/gif.gif'/><br><img src='/assets/photo.jpg'/>";
+    return {
+        tag: "p",
+        text: "Photo Test",
+        children: [
+            { tag: "br" },
+            {
+                tag: "img",
+                attrs: {
+                    src: "/assets/gif.gif"
+                }
+            },
+            { tag: "br" },
+            {
+                tag: "img",
+                attrs: {
+                    src: "/assets/photo.jpg"
+                }
+            },
+        ],
+    }
 }
