@@ -9,12 +9,13 @@ export function page() {
         tag: "p",
         text: "History: ",
         children: [
-            {
+            useStateInDom([sharedState], () => ({
                 tag: "ul",
-                state: sharedState,
-                children: [],
-            }
+                children: sharedState.value.items.map((item) => ({
+                    tag: "li",
+                    text: item
+                }))
+            })),
         ]
     };
-    return "history:<ul>" + useStateInDom([sharedState], () => sharedState.value.items ? sharedState.value.items.map((item) => `<li>${item}</li>`).join("") : "") + "</ul>";
 }

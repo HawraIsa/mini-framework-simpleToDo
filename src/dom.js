@@ -15,25 +15,6 @@ function createElement(elementObject) {
             }
         });
     }
-    if (elementObject["state"]) {
-        const id = crypto.randomUUID();
-        elm.dataset.stateId = id
-        const adjustedFunc = () => {
-            let removeState = elementObject;
-            elementObject["state"] = undefined;
-            document.querySelectorAll(`[data-state-id="${id}"`).forEach((found) => {
-                console.log(found);
-                console.log(found.parentNode);
-                found.parentNode.replaceChild(createElement(removeState), found);
-            });
-        };
-        try {
-            elementObject["state"].subscribe(adjustedFunc);
-        }
-        catch (error) {
-            console.error(error);
-        }
-    }
     if (elementObject["text"]) {
         elm.textContent = elementObject["text"];
     }

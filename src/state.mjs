@@ -1,3 +1,5 @@
+import { parseDom } from "./dom.js";
+
 export function state(value) {
     const subs = [];
     return {
@@ -31,7 +33,8 @@ export function useStateInDom(states, func) {
     const id = crypto.randomUUID();
     const adjustedFunc = () => {
         if (document.getElementById(id)) {
-            document.getElementById(id).innerHTML = func();
+            document.getElementById(id).innerHTML = "";
+            document.getElementById(id).append(parseDom(func()));
         }
     };
     for (let i = 0; i < states.length; i++) {
@@ -42,7 +45,14 @@ export function useStateInDom(states, func) {
             console.error(error);
         }
     }
-    return `<span id="${id}" style="display: contents;">${func()}</span>`;
+    return {
+        tag: "span",
+        attrs: {
+            id: id,
+            style: 'display: contents;',
+        },
+        children: [func()],
+    };
 }
 
 export function useState(states, func) {

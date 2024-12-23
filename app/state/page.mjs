@@ -1,6 +1,6 @@
 // Export a variable called `title` with the value "Photo Test"
-import { state, useStateInDom, derived, useState } from "../../src/state.mjs";
-import { sharedState, pageState } from "../../src/lemon.js";
+import { state, derived, useState, useStateInDom } from "../../src/state.mjs";
+import { sharedState } from "../../src/lemon.js";
 
 // This variable can be imported and used in other parts of the application
 export let title = "State Test";
@@ -52,33 +52,30 @@ export function page() {
                 tag: "p",
                 text: "state: ",
                 children: [
-                    {
+                    useStateInDom([data], () => ({
                         tag: "span",
-                        state: data,
                         text: data.value.toString(),
-                    },
+                    })),
                 ],
             },
             {
                 tag: "p",
                 text: "derived: ",
                 children: [
-                    {
+                    useStateInDom([double], () => ({
                         tag: "span",
-                        state: double,
                         text: double.value.toString(),
-                    },
+                    })),
                 ],
             },
             {
                 tag: "p",
                 text: "list: ",
                 children: [
-                    {
+                    useStateInDom([sharedState], () => ({
                         tag: "span",
-                        state: sharedState,
                         text: sharedState.value.items,
-                    },
+                    })),
                 ],
             },
             {
