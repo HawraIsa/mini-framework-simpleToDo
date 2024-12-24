@@ -56,6 +56,16 @@ export function page() {
                             href: "/state",
                         },
                         text: "State Page",
+                    },
+                    {
+                        tag: "br",
+                    },
+                    {
+                        tag: "a",
+                        attrs: {
+                            href: "/dom",
+                        },
+                        text: "DOM test Page",
                     }
                 ]
             },

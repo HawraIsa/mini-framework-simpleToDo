@@ -1,15 +1,9 @@
-export function parseDom(domObject) {
-    return createElement(domObject);
-}
-
-function createElement(elementObject) {
+export function parseDom(elementObject) {
     const elm = document.createElement(elementObject["tag"]);
     if (elementObject["attrs"]) {
         Object.keys(elementObject["attrs"]).forEach(key => {
             if (key == "class") {
-                elementObject["attrs"]["class"].split(" ").forEach((className) => {
-                    elm.classList.add((className));
-                });
+                elm.classList.add(...elementObject["attrs"]["class"].split(" "));
             } else {
                 elm[key] = elementObject["attrs"][key];
             }
@@ -19,7 +13,7 @@ function createElement(elementObject) {
         elm.textContent = elementObject["text"];
     }
     if (elementObject["children"]) {
-        elm.append(...elementObject["children"].map((child) => createElement(child)));
+        elm.append(...elementObject["children"].map((child) => parseDom(child)));
     }
     return elm;
 }
