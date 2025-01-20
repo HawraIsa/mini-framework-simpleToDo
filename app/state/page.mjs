@@ -1,6 +1,7 @@
 // Export a variable called `title` with the value "Photo Test"
 import { state, derived, useState, useStateInDom } from "../../src/state.mjs";
 import { sharedState } from "../../src/lemon.js";
+import { myButton } from "../components/button.mjs";
 
 // This variable can be imported and used in other parts of the application
 export let title = "State Test";
@@ -9,18 +10,6 @@ export let title = "State Test";
 export function page() {
     let data = state(0);
     let double = derived(data, () => data.value * 2);
-    setTimeout(() => {
-        document.getElementById("button").onclick = () => {
-            data.value = data.value + 1;
-        };
-        document.getElementById("button2").onclick = () => {
-            data.value = data.value - 1;
-        };
-    }, 10);
-
-    // setInterval(() => {
-    //     console.log(Math.random());
-    // }, 1000);
 
     useState([data], () => {
         if (!sharedState.value.items) {
@@ -34,20 +23,12 @@ export function page() {
     return {
         tag: "p",
         children: [
-            {
-                tag: "button",
-                attrs: {
-                    id: "button",
-                },
-                text: "+"
-            },
-            {
-                tag: "button",
-                attrs: {
-                    id: "button2",
-                },
-                text: "-"
-            },
+            myButton("➕", () => {
+                data.value = data.value + 1;
+            }),
+            myButton("➖", () => {
+                data.value = data.value - 1;
+            }),
             {
                 tag: "p",
                 text: "state: ",

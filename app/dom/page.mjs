@@ -163,6 +163,9 @@ export function page() {
                                     name: "question",
                                     type: "radio",
                                     value: "yes",
+                                    onchange: (e) => {
+                                        console.log(e.target.value);
+                                    }
                                 }
                             },
                             {
@@ -175,6 +178,9 @@ export function page() {
                                     name: "question",
                                     type: "radio",
                                     value: "no",
+                                    onchange: (e) => {
+                                        console.log(e.target.value);
+                                    }
                                 }
                             },
                         ]
