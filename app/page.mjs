@@ -66,6 +66,16 @@ export function page() {
                             href: "/dom",
                         },
                         text: "DOM test Page",
+                    },
+                    {
+                        tag: "br",
+                    },
+                    {
+                        tag: "a",
+                        attrs: {
+                            href: "/form",
+                        },
+                        text: "Form test Page",
                     }
                 ]
             },

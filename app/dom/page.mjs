@@ -33,7 +33,10 @@ export function page() {
             {
                 "tag": "textarea",
                 attrs: {
-                    "style": "resize: none;"
+                    "style": "resize: none;",
+                    oninput: (e) => {
+                        console.log(e.target.value);
+                    }
                 },
             },
             {
@@ -43,6 +46,11 @@ export function page() {
                 "tag": "input",
                 attrs: {
                     "type": "number",
+                    min: 0,
+                    max: 5,
+                    oninput: (e) => {
+                        console.log(e.target.value);
+                    }
                 },
             },
             {
@@ -52,6 +60,9 @@ export function page() {
                 "tag": "input",
                 attrs: {
                     "type": "date",
+                    oninput: (e) => {
+                        console.log(e.target.value);
+                    }
                 },
             },
             {
@@ -59,6 +70,11 @@ export function page() {
             },
             {
                 "tag": "select",
+                attrs: {
+                    onchange: (e) => {
+                        console.log(e.target.value);
+                    }
+                },
                 children: [
                     {
                         "tag": "option",
@@ -77,7 +93,10 @@ export function page() {
                 "tag": "button",
                 text: "Submit",
                 attrs: {
-                    type: "submit"
+                    type: "submit",
+                    onclick: (e) => {
+                        console.log("Submitted");
+                    }
                 }
             },
             {
