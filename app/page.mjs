@@ -1,3 +1,4 @@
+
 export function page() {
 
     return {
@@ -5,7 +6,7 @@ export function page() {
         "attrs": {
             "class": "homePage"
         },
-        "text": "Hello, World!",
+        "text": "Add a todo item",
         "children": [
             {
                 "tag": "p",
