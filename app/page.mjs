@@ -1,12 +1,16 @@
-
-import { state } from "../src/state.mjs";
-import { Header } from "../app/components/Header.mjs";
-import { Input } from "../app/components/Input.mjs";
-import { Button } from "../app/components/Button.mjs";
-import { TodoItem } from "../app/components/TodoItem.mjs";
-import { Footer } from "../app/components/Footer.mjs";
+// import { state } from "./src/state.mjs";
+//import { Header } from "./components/header.mjs";
+import { Input } from "./components/input.mjs";
+import { Button } from "./components/button.mjs";
+import { TodoItem } from "./components/todoItem.mjs";
+import { Footer } from "./components/footer.mjs";
 
 export function page() {
+    // sample todolist for testing
+    const todos = [
+        { id: 1, text: "sample todo 1", completed: false },
+        { id: 2, text: "sample todo 2", completed: true },
+    ];
 
     return {
         "tag": "div",
@@ -17,76 +21,28 @@ export function page() {
         "children": [
             {
                 "tag": "p",
+                "attrs": { "class": "inputContainer" },
                 "children": [
-                    {
-                        tag: "a",
-                        attrs: {
-                            href: "/test",
-                        },
-                        text: "Second Page",
-                    },
-                    {
-                        tag: "br",
-                    },
-                    {
-                        tag: "a",
-                        attrs: {
-                            href: "/photo",
-                        },
-                        text: "Photo Page",
-                    },
-                    {
-                        tag: "br",
-                    },
-                    {
-                        tag: "a",
-                        attrs: {
-                            href: "/video",
-                        },
-                        text: "Video Page",
-                    },
-                    {
-                        tag: "br",
-                    },
-                    {
-                        tag: "a",
-                        attrs: {
-                            href: "/parameter?hello=world",
-                        },
-                        text: "Parameter Page",
-                    },
-                    {
-                        tag: "br",
-                    },
-                    {
-                        tag: "a",
-                        attrs: {
-                            href: "/state",
-                        },
-                        text: "State Page",
-                    },
-                    {
-                        tag: "br",
-                    },
-                    {
-                        tag: "a",
-                        attrs: {
-                            href: "/dom",
-                        },
-                        text: "DOM test Page",
-                    },
-                    {
-                        tag: "br",
-                    },
-                    {
-                        tag: "a",
-                        attrs: {
-                            href: "/form",
-                        },
-                        text: "Form test Page",
-                    }
-                ]
+                    Input({
+                        placeholder: "Add a todo item..."
+                    }),
+                    Button({
+                        text: "Add Todo",
+                    }),  
+                ],
             },
-        ]
+            {
+                "tag": "ul",
+                "attrs": { "class": "todoList" },
+                "children": todos.map((todo) =>
+                    TodoItem({
+                        todo,
+                    })
+                ),
+            },
+            Footer({
+                itemsLeft: todos.filter((todo) => !todo.completed).length,
+            }),
+        ],
     };
 }
