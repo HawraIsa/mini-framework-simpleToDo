@@ -1,6 +1,7 @@
 import { Input } from "./components/input.mjs";
 import { Button } from "./components/button.mjs";
 import { TodoItem } from "./components/todoItem.mjs";
+import { Footer } from "./components/footer.mjs";
 import { state, useStateInDom } from "./src/state.mjs";
 
 export function page() {
@@ -29,6 +30,61 @@ export function page() {
         }
     };
 
+    // edit a todo item
+    const editTodo = (id, newText) => {
+        // create a new list with the updated text for this id
+        const updatedTodos = todos.value.map((todo) => {
+            // check if the current todo matched the id
+            if (todo.id === id) {
+                // return a new object with updated txt, keep other properties the same
+                return { ...todo, text: newText.trim()};
+            }
+
+            //if id not match, return the same todo
+            return todo
+        });
+
+        // update the list with the new version
+        todos.value = updatedTodos;
+    };
+
+    // delete a todo item
+    const deleteTodo = (id) => {
+        // create a new list without the todo matching the id
+        const updatedTodos = todos.value.filter((todo) => todo.id !== id);
+
+        // update the list to be displayed without it
+        todos.value = updatedTodos;
+    };
+
+    // filter items
+    // toggle items
+
+    // clear completed items
+    const clearCompleted = () => {
+        // keep only the todos that are not completed
+        const activeTodos = todos.value.filter((todo) => !todo.completed);
+
+        // update the list with only active todos
+        todos.value = activeTodos;
+    };
+
+    // select all todos
+    const selectAllTodos = () => {
+        // check if all todos are marked as completed
+        const allCompleted = todos.value.every((todo) => todo.completed);
+
+        // update each item to be marked as complete vs all completed
+        const updatedTodos = todos.value.map((todo) => ({
+            ...todo, // copy todos into the new object
+            completed: !allCompleted, // if all of them are completed, unmark them
+        }));
+
+        // update the list
+        todos.value = updatedTodos;
+    }
+
+
     // return the structure of the page to show 
     return useStateInDom([todos, inputValue], () => {
         return {
@@ -53,6 +109,10 @@ export function page() {
                             text: "Add Todo", // button text
                             onClick: () => addTodo(), // add todo when the button is clicked
                         }),
+                        Button({
+                            text: "Select All", // button txt
+                            onClick: () => selectAllTodos(), // select all items on click
+                        }),
                     ],
                 },
                 {
@@ -64,6 +124,9 @@ export function page() {
                         todos.value.length > 0 ? todos.value.map((todo) => // if there are todos, show them
                             TodoItem({
                                 todo, // pass each todo to the TodoItem component
+                                onEdit: (newText) => editTodo(todo.id, newText),
+                                onDelete: () => deleteTodo(todo.id),
+
                             })
                         ) : [
                             { 
@@ -72,7 +135,7 @@ export function page() {
                                 "text": "No todos yet. Start by adding one!", // display message
                             },
                         ],
-                },
+                    },
             ],
         };
     });
