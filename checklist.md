@@ -1,13 +1,13 @@
-[ ] Documentation with top level overview:
+[x] Documentation with top level overview:
 - [ ] Dom management
 - [ ] routing system
-- [ ] state management
-- [ ] event handling
+- [x] state management
+- [x] event handling
 
 [ ] Abstracting the DOM: Hasan
 You will have to implement a way to handle the DOM. The DOM can be seen as a big object
-- [ ] connect with state management
-- [ ] use syntax like json to create element
+- [x] connect with state management
+- [x] use syntax like json to create element
 ```json
 {
   "tag": "html",
@@ -81,3 +81,10 @@ You will also have to implement a way to handle the events triggered by the user
         [x] items countdown (1 item left!)
         [x] double-click on an item to edit it
         [x] hit key (Enter) to add an item to the list
+
+
+Does the documentation contain an explanation on how the framework works?
+
+Does the documentation contain an explanation and code examples on how to create an element, add attributes to an element, create an event and nest elements?
+
+When clicking on the **Active** and **Completed** buttons, does the URL change?
