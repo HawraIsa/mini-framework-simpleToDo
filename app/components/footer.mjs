@@ -1,4 +1,4 @@
-export function Footer({ itemsLeft, onClearCompleted }) {
+export function Footer({ itemsLeft, filteredLeft, onClearCompleted }) {
     return {
         "tag": "div", // html tag for footer container
         "attrs": { "class": "footer" }, // css class
@@ -6,7 +6,12 @@ export function Footer({ itemsLeft, onClearCompleted }) {
             {    // span element to display the number of items left
                 "tag": "span",
                 "attrs": { "class": "itemsLeft" }, //css class for items left
-                "text": `Items left: ${itemsLeft}`, // text content showing items left
+                "text": `Items not completed: ${itemsLeft}`, // text content showing items left
+            },
+            {    // span element to display the number of items left
+                "tag": "span",
+                "attrs": { "class": "itemsLeft" }, //css class for items left
+                "text": `filtered todos: ${filteredLeft}`, // text content showing items left
             },
             {   // button to clear completed items
                 "tag": "button",
