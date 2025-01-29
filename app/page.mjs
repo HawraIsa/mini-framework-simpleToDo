@@ -2,11 +2,26 @@ import { Input } from "./components/input.mjs";
 import { Button } from "./components/button.mjs";
 import { TodoItem } from "./components/todoItem.mjs";
 import { Footer } from "./components/footer.mjs";
-import { state, useStateInDom } from "./src/state.mjs";
+import { state, derived, useStateInDom } from "./src/state.mjs";
+import { useState } from "../src/state.mjs";
 
 export function page() {
     const todos = state([]); // empty list for todos
     const filter = state("all"); // current filter state
+    // filter the list
+    const getFilteredTodos = () => {
+        if (filter.value == "completed") { // if a todo is completed
+            return todos.value.filter((todo) => todo.completed);
+        } else if (filter.value == "active") { // if a todo is active
+            return todos.value.filter((todo) => !todo.completed); // show todos that are not completed
+        }
+        return todos.value; // "all"
+    };
+
+    const filteredTodos = state([]);
+    useState([todos,filter], () => {
+        filteredTodos.value = getFilteredTodos();
+    });
     const inputValue = state(""); // store current value from the input field
     let idCounter = 0; // create a counter to give each todo a unique ID
 
@@ -21,6 +36,7 @@ export function page() {
                     id: ++idCounter,
                     text: inputValue.value.trim(), 
                     completed: false,
+                    isEditing: false, //track editing state
                 },
             ];
             console.log("Current Todos:", todos.value);
@@ -31,6 +47,13 @@ export function page() {
         }
     };
 
+    // toggle editing 
+    const toggleEditing = (id) => {
+        todos.value = todos.value.map((todo) => // set editing to true
+            todo.id === id ? { ...todo, isEditing: true } : todo
+        );
+    };    
+
     // edit a todo item
     const editTodo = (id, newText) => {
         // create a new list with the updated text for this id
@@ -38,7 +61,7 @@ export function page() {
             // check if the current todo matched the id
             if (todo.id === id) {
                 // return a new object with updated txt, keep other properties the same
-                return { ...todo, text: newText.trim()};
+                return { ...todo, text: newText.trim(), isEditing: false};
             }
             //if id not match, return the same todo
             return todo
@@ -70,19 +93,20 @@ export function page() {
 
     // select all todos
     const selectAllTodos = () => {
+        const ids = filteredTodos.value.map(todo => todo.id);
         // check if all todos are marked as completed
-        const allCompleted = todos.value.every((todo) => todo.completed);
+        const allCompleted = todos.value.filter((todo) => ids.includes(todo.id)).every((todo) => todo.completed);
         // update each item to be marked as complete vs all completed
-        const updatedTodos = todos.value.map((todo) => ({
+        const updatedTodos = todos.value.map((todo) => ids.includes(todo.id) ? ({
             ...todo, // copy todos into the new object
             completed: !allCompleted, // if all of them are completed, unmark them
-        }));
+        }) : todo);
         // update the list
         todos.value = updatedTodos;
-    }
+    } 
 
     // return the structure of the page to show 
-    return useStateInDom([todos, filter, inputValue], () => {
+    return useStateInDom([filteredTodos, inputValue], () => {
         return {
             "tag": "div", // main container for the page
             "attrs": { 
@@ -103,9 +127,40 @@ export function page() {
                             text: "Add Todo", // button text
                             onClick: () => addTodo(), // add todo when the button is clicked
                         }),
+                        
                         Button({
-                            text: "Select All", // button txt
+                            text: filter.value != "completed" ? ("mark "+filter.value + " complete") : "unmark completed", // button txt
                             onClick: () => selectAllTodos(), // select all items on click
+                        }),
+                    ],
+                },
+                {
+                    tag: "div",
+                    attrs: { class: "filters" },
+                    children: [
+                        Button({
+                            text: "All", // show all todos button
+                            onClick: () => { // set filter to all
+                                filter.value = "all";
+                                console.log("Filter changed to:", filter.value);
+                            },
+                            class: filter.value === "all" ? "filterButton selected" : "filterButton", // highlight btn if all filter is active
+                        }),
+                        Button({
+                            text: "Active", // show active todos button
+                            onClick: () => { // set filter to active
+                                filter.value = "active";
+                                console.log("Filter changed to:", filter.value);
+                            },
+                            class: filter.value === "active" ? "filterButton selected" : "filterButton", // highlight btn if active filter is active
+                        }),
+                        Button({
+                            text: "Completed", // show completed todos button
+                            onClick: () => { // set filter to completed
+                                filter.value = "completed";
+                                console.log("Filter changed to:", filter.value);
+                            },
+                            class: filter.value === "completed" ? "filterButton selected" : "filterButton", // highlight btn if completed filter is active
                         }),
                     ],
                 },
@@ -114,14 +169,19 @@ export function page() {
                     "attrs": { 
                         "class": "todoList" // css class
                     }, 
+                    
                     "children":
-                        todos.value.length > 0  // if there are todos, show them
-                            ? todos.value.map((todo) =>
+                    filteredTodos.value.length > 0 // if there are filtered to todos, show them
+                        //todos.value.length > 0 // if there are todos, show them
+                        ? filteredTodos.value.map((todo) => 
+                            //? todos.value.map((todo) =>
                                   TodoItem({
                                       todo, // pass each todo to the TodoItem component
                                       onToggle: () => toggleTodo(todo.id), // Mark as complete/incomplete
-                                      onEdit: (newText) => editTodo(todo.id, newText),
+                                      onEdit: (newText) => editTodo(todo.id, newText), // pass onEdit function
                                       onDelete: () => deleteTodo(todo.id),
+                                      onToggleEditing: () => toggleEditing(todo.id), // Enable editing mode on double-click
+                                      
                                   })
                               )
                             : [
@@ -135,6 +195,7 @@ export function page() {
                 Footer({
                     // no. of items left as active
                     itemsLeft: todos.value.filter((todo) => !todo.completed).length,
+                    filteredLeft: filteredTodos.value.length,
                     // clear completed items
                     onClearCompleted: () => clearCompleted(),
                 }),
