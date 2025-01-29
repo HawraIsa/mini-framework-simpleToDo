@@ -58,7 +58,7 @@ export function useStateInDom(states, func) {
 export function useState(states, func) {
     for (let i = 0; i < states.length; i++) {
         try {
-            states[0].subscribe(func);
+            states[i].subscribe(func);
         }
         catch (error) {
             console.error(error);
