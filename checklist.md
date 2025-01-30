@@ -85,6 +85,4 @@ You will also have to implement a way to handle the events triggered by the user
 
 Does the documentation contain an explanation on how the framework works?
 
-Does the documentation contain an explanation and code examples on how to create an element, add attributes to an element, create an event and nest elements?
-
 When clicking on the **Active** and **Completed** buttons, does the URL change?

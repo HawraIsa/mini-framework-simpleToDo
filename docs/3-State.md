@@ -38,7 +38,12 @@ the pervious methods to listen for state changes were for for running normal cod
 import { state, useStateInDom } from "../../src/state.mjs";
 export function page() {
     const count = state(0);
-    return useStateInDom([count], () => count.value);
+    return useStateInDom([count], () => ({
+        {
+            tag: "p",
+            text: count.value,
+        }
+    }));
 }
 ```
 this would display the value of count state inside the dom and whenever the value is changed then the DOM would change automatically
@@ -78,7 +83,14 @@ import { useStateInDom } from "../../src/state.mjs";
 import { sharedState } from "../../src/lemon.js";
 
 export function page() {
-    return "count:" + useStateInDom([sharedState], () => sharedState.value.count);
+    return "count:" + useStateInDom([sharedState], () => 
+    (
+        {
+            tag: "p",
+            text: sharedState.value.count,
+        }
+    )
+    );
 }
 ```
 
@@ -88,6 +100,12 @@ Another import from LemonJS is pageState which includes the location data from t
 import { pageState } from "../../src/lemon.js";
 
 export function page() {
-    return useStateInDom([pageState], () => `pageState:  ${pageState.value}`);
+    return useStateInDom([pageState], () => (
+        {
+            tag: "div",
+            text: `pageState:  ${pageState.value}`,
+        }
+    )
+    );
 }
 ```
