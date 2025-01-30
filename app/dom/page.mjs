@@ -1,5 +1,6 @@
 export let title = "DOM Test Page";
 export function page() {
+    let date;
     return {
         "tag": "div",
         "children": [
@@ -58,6 +59,9 @@ export function page() {
             },
             {
                 "tag": "input",
+                bind: (element) => {
+                    date = element;
+                },
                 attrs: {
                     "type": "date",
                     oninput: (e) => {

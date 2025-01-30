@@ -58,10 +58,10 @@ What you will need to do is to implement a way to handle this state. Remember th
 
 [ ] Event Handling: Hawra
 You will also have to implement a way to handle the events triggered by the user, like: scrolling, clicking, certain keybindings, etc.... Note that this new way of handling events must be different from the `addEventListener()` method that already exists.
-- [ ] scrolling
-- [ ] clicking
-- [ ] keybindings
-- [ ] bind element value with element
+- [x] scrolling
+- [x] clicking
+- [x] keybindings
+- [x] bind element value with element
 - [x] connect state with events
 
 [x] support websocket

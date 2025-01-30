@@ -4,6 +4,7 @@ import { TodoItem } from "./components/todoItem.mjs";
 import { Footer } from "./components/footer.mjs";
 import { state, derived, useStateInDom } from "./src/state.mjs";
 import { useState } from "../src/state.mjs";
+import { useEvent } from "../src/event.mjs";
 
 export function page() {
     const todos = state([]); // empty list for todos
@@ -17,6 +18,18 @@ export function page() {
         }
         return todos.value; // "all"
     };
+
+    // useEvent("click", (e) => {
+    //     console.log(e);
+    // })
+
+    // useEvent("scroll", (e) => {
+    //     console.log("user scrolled");
+    // })
+
+    // useEvent("keydown", (e) => {
+    //     console.log(e);
+    // })
 
     const filteredTodos = state([]);
     useState([todos,filter], () => {
