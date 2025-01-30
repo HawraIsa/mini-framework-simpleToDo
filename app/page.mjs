@@ -7,7 +7,7 @@ import { useState } from "../src/state.mjs";
 
 export function page() {
     const todos = state([]); // empty list for todos
-    const filter = state("all"); // current filter state
+    const filter = state(window.location.hash != "" ? window.location.hash.substring(1) : "all"); // current filter state
     // filter the list
     const getFilteredTodos = () => {
         if (filter.value == "completed") { // if a todo is completed
@@ -142,6 +142,7 @@ export function page() {
                             text: "All", // show all todos button
                             onClick: () => { // set filter to all
                                 filter.value = "all";
+                                window.history.replaceState(null, "Todo - all", "#all");
                                 console.log("Filter changed to:", filter.value);
                             },
                             class: filter.value === "all" ? "filterButton selected" : "filterButton", // highlight btn if all filter is active
@@ -150,6 +151,7 @@ export function page() {
                             text: "Active", // show active todos button
                             onClick: () => { // set filter to active
                                 filter.value = "active";
+                                window.history.replaceState(null, "Todo - active", "#active");
                                 console.log("Filter changed to:", filter.value);
                             },
                             class: filter.value === "active" ? "filterButton selected" : "filterButton", // highlight btn if active filter is active
@@ -158,6 +160,7 @@ export function page() {
                             text: "Completed", // show completed todos button
                             onClick: () => { // set filter to completed
                                 filter.value = "completed";
+                                window.history.replaceState(null, "Todo - completed", "#completed");
                                 console.log("Filter changed to:", filter.value);
                             },
                             class: filter.value === "completed" ? "filterButton selected" : "filterButton", // highlight btn if completed filter is active

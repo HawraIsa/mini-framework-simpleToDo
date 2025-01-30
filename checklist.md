@@ -1,5 +1,5 @@
 [x] Documentation with top level overview:
-- [ ] Dom management
+- [x] Dom management
 - [ ] routing system
 - [x] state management
 - [x] event handling
@@ -62,7 +62,7 @@ You will also have to implement a way to handle the events triggered by the user
 - [ ] clicking
 - [ ] keybindings
 - [ ] bind element value with element
-- [ ] connect state with events
+- [x] connect state with events
 
 [x] support websocket
 
@@ -71,7 +71,7 @@ You will also have to implement a way to handle the events triggered by the user
     [x] UI
     [x] functionality :
         [x] add to do item
-        [ ] edit a todo item
+        [x] edit a todo item
         [x] delete a todo item
         [x] cannot add a 1 character item like (1) or just letter (A)
         [x] item completed
@@ -81,8 +81,3 @@ You will also have to implement a way to handle the events triggered by the user
         [x] items countdown (1 item left!)
         [x] double-click on an item to edit it
         [x] hit key (Enter) to add an item to the list
-
-
-Does the documentation contain an explanation on how the framework works?
-
-When clicking on the **Active** and **Completed** buttons, does the URL change?
