@@ -1,13 +1,13 @@
-[ ] Documentation with top level overview:
-- [ ] Dom management
+[x] Documentation with top level overview:
+- [x] Dom management
 - [ ] routing system
-- [ ] state management
-- [ ] event handling
+- [x] state management
+- [x] event handling
 
 [ ] Abstracting the DOM: Hasan
 You will have to implement a way to handle the DOM. The DOM can be seen as a big object
-- [ ] connect with state management
-- [ ] use syntax like json to create element
+- [x] connect with state management
+- [x] use syntax like json to create element
 ```json
 {
   "tag": "html",
@@ -58,11 +58,11 @@ What you will need to do is to implement a way to handle this state. Remember th
 
 [ ] Event Handling: Hawra
 You will also have to implement a way to handle the events triggered by the user, like: scrolling, clicking, certain keybindings, etc.... Note that this new way of handling events must be different from the `addEventListener()` method that already exists.
-- [ ] scrolling
-- [ ] clicking
-- [ ] keybindings
-- [ ] bind element value with element
-- [ ] connect state with events
+- [x] scrolling
+- [x] clicking
+- [x] keybindings
+- [x] bind element value with element
+- [x] connect state with events
 
 [x] support websocket
 
@@ -71,7 +71,7 @@ You will also have to implement a way to handle the events triggered by the user
     [x] UI
     [x] functionality :
         [x] add to do item
-        [ ] edit a todo item
+        [x] edit a todo item
         [x] delete a todo item
         [x] cannot add a 1 character item like (1) or just letter (A)
         [x] item completed

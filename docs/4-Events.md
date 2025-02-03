@@ -156,3 +156,19 @@ export function page() {
     };
 }
 ```
+
+## Window events
+
+all the previous examples were for handling events from DOM elements. but, if you want to handle window event like: scroll, keyboard press or resize then you can use the "useEvent" function
+
+```javascript
+import { useEvent } from "../src/event.mjs";
+
+export function page() {
+    useEvent("keydown", (e) => {
+        console.log(e);
+    })
+}
+```
+
+the "useEvent" function takes 2 parameters. the first is the event you want to use and the second is the function that you want to run when ever the event happens

@@ -15,5 +15,12 @@ export function parseDom(elementObject) {
     if (elementObject["children"]) {
         elm.append(...elementObject["children"].map((child) => parseDom(child)));
     }
+    if (elementObject["bind"]) {
+        try {
+            elementObject["bind"](elm);
+        } catch (error) {
+            console.error(error);
+        }
+    }
     return elm;
 }
