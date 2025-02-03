@@ -107,6 +107,9 @@ export function page() {
 
     // return the structure of the page to show 
     return useStateInDom([filteredTodos, inputValue], () => {
+
+        const hasTodos = todos.value.length > 0; // check if there are todos
+
         return {
             "tag": "div", // main container for the page
             "attrs": { 
@@ -192,14 +195,18 @@ export function page() {
                                   },
                               ],
                 },
-                Footer({
-                    // no. of items left as active
-                    itemsLeft: todos.value.filter((todo) => !todo.completed).length,
-                    filteredLeft: filteredTodos.value.length,
-                    // clear completed items
-                    onClearCompleted: () => clearCompleted(),
-                }),
-            ],
+                // render the footer only if there are todo items
+                hasTodos ? [ 
+                    Footer({
+                            // no. of items left as active
+                            itemsLeft: todos.value.filter((todo) => !todo.completed).length,
+                            filteredLeft: filteredTodos.value.length,
+                            // clear completed items
+                            onClearCompleted: () => clearCompleted(),
+                        })
+                    ] : [],
+                ].flat(), // flatten the array to avoid nulls (returns empty array)
+            //],
         };
     });
 }
